@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Praveen | Class 8 Topper & SRH Fan</title>
+  <!-- Google Fonts for modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fef9e6 0%, #fff4e0 100%);
+      color: #1e2a2e;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(0px);
+      border-radius: 48px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* header / hero area */
+    .hero {
+      background: linear-gradient(135deg, #0b2b26 0%, #1e3a2f 100%);
+      padding: 2rem 2rem 1.8rem 2rem;
+      color: white;
+      border-bottom: 6px solid #ff7e29;
+    }
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-block;
+      background: linear-gradient(120deg, #fff, #ffd6b0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-tagline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      align-items: center;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .hero-tagline span {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      font-size: 0.9rem;
+    }
+
+    .hero-tagline i {
+      margin-right: 6px;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      padding: 2.5rem 2rem;
+    }
+
+    /* left panel - profile card */
+    .profile-card {
+      background: #ffffffdd;
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: transform 0.2s ease;
+      border: 1px solid rgba(255, 126, 41, 0.2);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* profile photo (SVG avatar) */
+    .profile-photo {
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-svg {
+      width: 160px;
+      height: 160px;
+      background: #fde9cf;
+      border-radius: 50%;
+      box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.2);
+      border: 4px solid #ff7e29;
+      transition: all 0.2s;
+    }
+
+    .profile-card h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #1e3a2f;
+      margin-top: 0.5rem;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background: #ffeed9;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #b45309;
+      margin: 0.8rem 0;
+    }
+
+    .class-info {
+      background: #f5f2eb;
+      border-radius: 28px;
+      padding: 0.7rem;
+      margin: 1rem 0;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      font-size: 1rem;
+    }
+
+    .class-info i {
+      color: #ff7e29;
+    }
+
+    .topper-badge {
+      margin-top: 1rem;
+      background: linear-gradient(110deg, #f9b43a, #fb8b2c);
+      padding: 0.65rem 1rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(251, 139, 44, 0.3);
+    }
+
+    /* right panel content */
+    .right-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #ffe3cc;
+      transition: all 0.2s;
+    }
+
+    .info-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #1f3e34;
+      border-left: 5px solid #ff7e29;
+      padding-left: 1rem;
+    }
+
+    .info-card h3 i {
+      color: #ff7e29;
+      font-size: 1.5rem;
+    }
+
+    .achievement-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .achievement-item {
+      background: #fef7e8;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .srh-showcase {
+      background: linear-gradient(125deg, #ff8c42, #ff6a1a);
+      border-radius: 1.5rem;
+      padding: 0.2rem;
+    }
+
+    .srh-inner {
+      background: #0f2120;
+      border-radius: 1.3rem;
+      padding: 1.3rem 1.5rem;
+      color: white;
+    }
+
+    .srh-team-name {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .srh-team-name i {
+      font-size: 2.2rem;
+      color: #ff914d;
+    }
+
+    .srh-fact {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      background: #1b3630;
+      padding: 0.8rem 1rem;
+      border-radius: 1.2rem;
+    }
+
+    .stats-pill {
+      background: #ff7e29;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 700;
+    }
+
+    hr.divider {
+      margin: 1.2rem 0;
+      border: 0;
+      height: 2px;
+      background: linear-gradient(to right, #ffc89c, transparent);
+    }
+
+    .footer {
+      background: #1e2a24;
+      color: #efdbc1;
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .footer i {
+      color: #ff7e29;
+      margin: 0 4px;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.8rem;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .profile-card h2 {
+        font-size: 1.6rem;
+      }
+      .srh-team-name {
+        font-size: 1.5rem;
+      }
+      body {
+        padding: 1rem;
+      }
+    }
+
+    /* cute hover and responsive touches */
+    button, .topper-badge, .achievement-item {
+      cursor: default;
+    }
+    i.fa, i.far, i.fas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HERO SECTION with name & top intro -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Praveen's World 🌟</h1>
+      <div class="hero-tagline">
+        <span><i class="fas fa-graduation-cap"></i> Class 8 Scholar</span>
+        <span><i class="fas fa-cricket-bat-ball"></i> Orange Army Fan</span>
+        <span><i class="fas fa-medal"></i> School Topper 🏆</span>
+      </div>
+      <div class="hero-tagline" style="margin-top: 8px;">
+        <span><i class="fas fa-map-marker-alt"></i> Future Leader · All-Rounder</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID (LEFT: PROFILE + RIGHT: DETAILS) -->
+  <div class="main-grid">
+    <!-- LEFT COLUMN: PROFILE PHOTO + BASIC INFO -->
+    <div class="profile-card">
+      <!-- Profile Photo (detailed SVG avatar as requested: hrprofilephoto = his profile photo) -->
+      <div class="profile-photo">
+        <div class="avatar-svg">
+          <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- background circle skin tone -->
+            <circle cx="80" cy="80" r="76" fill="#FAD6A5" stroke="#FF7E29" stroke-width="2.5"/>
+            <!-- hair -->
+            <path d="M48 52 C48 36, 112 36, 112 52 C112 62, 100 58, 80 58 C60 58, 48 62, 48 52Z" fill="#5D3A1A"/>
+            <!-- left eye -->
+            <circle cx="62" cy="78" r="6" fill="#2E241F"/>
+            <circle cx="64" cy="76" r="2" fill="white"/>
+            <!-- right eye -->
+            <circle cx="98" cy="78" r="6" fill="#2E241F"/>
+            <circle cx="100" cy="76" r="2" fill="white"/>
+            <!-- glasses (smart topper look) -->
+            <rect x="52" y="71" width="24" height="18" rx="4" fill="none" stroke="#3E2A1F" stroke-width="2.2"/>
+            <rect x="84" y="71" width="24" height="18" rx="4" fill="none" stroke="#3E2A1F" stroke-width="2.2"/>
+            <line x1="76" y1="80" x2="84" y2="80" stroke="#3E2A1F" stroke-width="2"/>
+            <!-- smile -->
+            <path d="M70 102 Q80 114, 90 102" stroke="#8B4513" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- cheek blush -->
+            <circle cx="52" cy="94" r="5" fill="#F5A97F" opacity="0.6"/>
+            <circle cx="108" cy="94" r="5" fill="#F5A97F" opacity="0.6"/>
+            <!-- star topper badge on avatar -->
+            <path d="M122 35 L127 44 L137 46 L130 54 L132 64 L122 59 L112 64 L114 54 L107 46 L117 44 Z" fill="#FFD966" stroke="#FFA500" stroke-width="0.8"/>
+          </svg>
+        </div>
+      </div>
+      <h2>Praveen Kumar</h2>
+      <div class="profile-badge">
+        <i class="fas fa-school"></i> 8th Grade · Academic All-Rounder
+      </div>
+      <div class="class-info">
+        <span><i class="fas fa-chalkboard-user"></i> Class VIII</span>
+        <span><i class="fas fa-calendar-alt"></i> 2025-26</span>
+      </div>
+      <!-- Topper Highlight -->
+      <div class="topper-badge">
+        <i class="fas fa-trophy"></i> SCHOOL TOPPER
+        <i class="fas fa-star-of-life"></i>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.85rem; color: #4b3b2b;">
+        <i class="fas fa-quote-left"></i> Discipline, hard work & passion for cricket
+      </p>
+    </div>
+
+    <!-- RIGHT COLUMN: ACHIEVEMENTS + SRH FAVOURITE TEAM + MORE -->
+    <div class="right-content">
+      <!-- About & Topper Card -->
+      <div class="info-card">
+        <h3><i class="fas fa-user-graduate"></i> About Me</h3>
+        <p style="margin-bottom: 0.6rem;">Hey! I'm <strong>Praveen</strong>, a focused 8th-grade student who loves exploring new ideas in science and maths. I'm proud to be the <strong style="color:#ff7e29;">school topper</strong> for two consecutive years, and I balance studies with my greatest passion — cricket! 🏏</p>
+        <p>I believe in smart work, leadership, and always giving my best, whether it's an exam or a gully cricket match.</p>
+        <hr class="divider">
+        <div class="achievement-list">
+          <div class="achievement-item"><i class="fas fa-medal"></i> 1st Rank - Final Exams</div>
+          <div class="achievement-item"><i class="fas fa-flask"></i> Science Olympiad Gold</div>
+          <div class="achievement-item"><i class="fas fa-calculator"></i> Math Whiz Award</div>
+          <div class="achievement-item"><i class="fas fa-microphone-alt"></i> School Quiz Champion</div>
+        </div>
+      </div>
+
+      <!-- FAVOURITE CRICKET TEAM: SRH (main highlight) -->
+      <div class="info-card" style="border: none; padding: 0; background: transparent;">
+        <div class="srh-showcase">
+          <div class="srh-inner">
+            <div class="srh-team-name">
+              <i class="fas fa-crown"></i> 
+              <span>SUNRISERS HYDERABAD</span>
+              <i class="fas fa-cricket-bat-ball"></i>
+            </div>
+            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1rem 0 0.5rem 0;">
+              <span class="stats-pill"><i class="fas fa-fire"></i> #OrangeArmy</span>
+              <span class="stats-pill"><i class="fas fa-trophy"></i> IPL 2016 Champions</span>
+            </div>
+            <p style="margin: 0.9rem 0 0.5rem 0; font-weight: 500;"><i class="fas fa-heart" style="color: #ff7e29;"></i> My absolute favourite team! SRH's fierce bowling and never-give-up attitude inspire me. Proud to support them every season.</p>
+            <div class="srh-fact">
+              <span><i class="fas fa-users"></i> Fave Player: Pat Cummins & Nitish Reddy</span>
+              <span><i class="fas fa-chart-line"></i> Classy Orange & Black</span>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.9;">
+              <i class="fas fa-map-pin"></i> "Rise Above | Rise To Win" — SRH spirit matches my academic journey
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXTRA: WHY I'M A TOPPER + SCHOOL PRIDE -->
+      <div class="info-card">
+        <h3><i class="fas fa-chalkboard"></i> Achievements & School Pride</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div><i class="fas fa-check-circle" style="color:#ff7e29;"></i> <strong>Academic Topper of the School</strong> – Class 8 (99.2% in quarterly & annual exams)</div>
+          <div><i class="fas fa-check-circle" style="color:#ff7e29;"></i> Selected for <strong>Regional Math & Science Talent Search</strong></div>
+          <div><i class="fas fa-check-circle" style="color:#ff7e29;"></i> Represented school in <strong>Inter-School Cricket Tournament</strong> (All-rounder performance)</div>
+          <div><i class="fas fa-check-circle" style="color:#ff7e29;"></i> Student Council - Academic Representative</div>
+        </div>
+        <hr class="divider">
+        <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+          <span><i class="fas fa-gem"></i> 100% Attendance Award</span>
+          <span><i class="fas fa-brain"></i> Young Innovator 2025</span>
+          <span><i class="fas fa-laptop-code"></i> Aspiring Engineer</span>
+        </div>
+      </div>
+
+      <!-- FUN QUOTE & SRH FAN MOMENT -->
+      <div class="info-card" style="background: #fef3e4;">
+        <h3><i class="fas fa-cricket"></i> My Mantra</h3>
+        <p style="font-size: 1.1rem; font-style: italic;">“Study like a topper, cheer like a true SRH fan – balance makes the champion.”</p>
+        <div style="margin-top: 0.7rem; display: flex; justify-content: flex-end;">
+          <span><i class="fas fa-feather-alt"></i> Praveen, Class 8 ⚡</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <i class="fas fa-cricket-bat-ball"></i> © 2026 Praveen | 8th Grade Topper | #OrangeArmy Forever <i class="fas fa-heart" style="color:#ff7e29;"></i> <br>
+    <span style="font-size:0.75rem;">✨ "Dream big, study smart, play hard" ✨</span>
+  </div>
+</div>
+
+<!-- Simple interactive note: pure html/css but fun welcome console message (just for charm) -->
+<script>
+  // small playful console greeting – not intrusive but adds character
+  (function() {
+    console.log("%c🏆 Praveen's Personal Website | Class 8 Topper | SRH Superfan 🧡🖤", "color: #ff7e29; font-size: 14px; font-weight: bold;");
+    console.log("%c\"Study & Cricket both require focus — stay orange!\"", "color: #0b5e4f; font-size: 12px;");
+  })();
+</script>
+
+</body>
+</html>
